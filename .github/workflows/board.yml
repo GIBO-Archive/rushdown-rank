@@ -1,0 +1,74 @@
+# rank02 (Tools/rank02/design.md 4-5): every 10 minutes hand deny.txt to the ranking Worker, read the two boards and publish
+# them as the Pages artifact. Nothing is committed, so no player name enters the git history. Repository variable
+# RANK_WORKER (the workers.dev host) and secret RANK_EXPORT_TOKEN (the same value as the Worker secret EXPORT_TOKEN).
+name: board
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+    - cron: '17 3 1 * *'
+  push:
+    branches: [main]
+    paths: ['deny.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  board:
+    if: github.event.schedule != '17 3 1 * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deny list in, boards out
+        env:
+          WORKER: ${{ vars.RANK_WORKER }}
+          TOKEN: ${{ secrets.RANK_EXPORT_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$WORKER" && test -n "$TOKEN"
+          mkdir -p out
+          curl -fsS --retry 3 -X PUT --data-binary @deny.txt -H "Authorization: Bearer $TOKEN" "https://$WORKER/x/deny"
+          echo
+          for w in 0 1; do
+            f=$([ $w = 0 ] && echo board.txt || echo board_debug.txt)
+            curl -fsS --retry 3 -H "Authorization: Bearer $TOKEN" "https://$WORKER/x/board?w=$w" -o "out/$f"
+            head -n1 "out/$f" | grep -q '^RDB1 '
+            tail -n1 "out/$f" | grep -q '^END '
+            echo "$f: $(wc -l < "out/$f") lines, $(wc -c < "out/$f") bytes"
+          done
+          cp site/index.html site/robots.txt out/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+      - id: deploy
+        uses: actions/deploy-pages@v4
+  # GitHub turns scheduled workflows off after 60 days without a commit in a public repository. Once a month this job
+  # makes an empty commit when the last one is older than 45 days, so the board keeps updating.
+  keepalive:
+    if: github.event.schedule == '17 3 1 * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt $(( 45 * 86400 )) ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "keepalive: scheduled board updates"
+            git push
+          else
+            echo "last commit is recent"
+          fi
