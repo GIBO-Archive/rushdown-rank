@@ -12,8 +12,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# group pages-2 since 2026-12-15: run 49219838282 (12-14 05:30Z) hangs in "waiting" on the github-pages environment with no
+# pending deployment to reject; it cannot be cancelled or deleted and held the old group, so every later run was cancelled.
 concurrency:
-  group: pages
+  group: pages-2
   cancel-in-progress: false
 jobs:
   board:
