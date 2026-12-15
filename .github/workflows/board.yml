@@ -40,13 +40,15 @@ jobs:
           mkdir -p out
           curl -fsS --retry 3 -X PUT --data-binary @deny.txt -H "Authorization: Bearer $TOKEN" "https://$WORKER/x/deny"
           echo
-          for w in 0 1; do
-            f=$([ $w = 0 ] && echo board.txt || echo board_debug.txt)
-            curl -fsS --retry 3 -H "Authorization: Bearer $TOKEN" "https://$WORKER/x/board?w=$w" -o "out/$f"
-            head -n1 "out/$f" | grep -q '^RDB1 '
+          # board.txt, board_debug.txt: the worlds before rank616 (RDB1). board2.txt, board2_debug.txt: the text with the VR and
+          # desktop filters (RDB2; a Worker from before rank616 answers v=2 with RDB1, which those worlds read too).
+          for v in 1 2; do for w in 0 1; do
+            f=board$([ $v = 1 ] || echo $v)$([ $w = 0 ] || echo _debug).txt
+            curl -fsS --retry 3 -H "Authorization: Bearer $TOKEN" "https://$WORKER/x/board?w=$w&v=$v" -o "out/$f"
+            head -n1 "out/$f" | grep -q '^RDB[12] '
             tail -n1 "out/$f" | grep -q '^END '
             echo "$f: $(wc -l < "out/$f") lines, $(wc -c < "out/$f") bytes"
-          done
+          done; done
           cp site/index.html site/robots.txt out/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
