@@ -42,10 +42,11 @@ jobs:
           echo
           # board.txt, board_debug.txt: the worlds before rank616 (RDB1). board2.txt, board2_debug.txt: the text with the VR and
           # desktop filters (RDB2; a Worker from before rank616 answers v=2 with RDB1, which those worlds read too).
-          for v in 1 2; do for w in 0 1; do
+          # board3.txt, board3_debug.txt: the text with the Lockdown lists (RDB3).
+          for v in 1 2 3; do for w in 0 1; do
             f=board$([ $v = 1 ] || echo $v)$([ $w = 0 ] || echo _debug).txt
             curl -fsS --retry 3 -H "Authorization: Bearer $TOKEN" "https://$WORKER/x/board?w=$w&v=$v" -o "out/$f"
-            head -n1 "out/$f" | grep -q '^RDB[12] '
+            head -n1 "out/$f" | grep -q '^RDB[123] '
             tail -n1 "out/$f" | grep -q '^END '
             echo "$f: $(wc -l < "out/$f") lines, $(wc -c < "out/$f") bytes"
           done; done
