@@ -10,7 +10,7 @@ VRChat world RUSHDOWN shows team rankings to every player. This repository publi
 
 When a run ends after the boss, the world makes one team record: Grade, the farthest wave, how many Hard Waves the team pulled, the run time in seconds, the date (day only), each player's first class, the VRChat display names of the team, and a random record number. Only players who turned on "Allow Untrusted URLs" in VRChat send records, one player per instance at a time.
 
-For every run, finished or not, the same player also sends a short summary that the author uses to fix bugs and balance: world version, Grade, time and downs per wave, how the run ended, and for each player the display name, classes and levels, number of cards, VR or desktop, rough frame rate and ping, and number of deaths. It also carries the kinds of errors the game noticed and roughly where on the map they happened.
+For every run, finished or not, the same player also sends a short summary that the author uses to fix bugs and balance: world version, Grade, time and downs per wave, how the run ended, and for each player the display name, classes and levels, number of cards, VR or desktop, rough frame rate and ping, and number of deaths. In Lockdown it also carries the danger and the reward of each wave, the area it was fought in, and which new move the boss used. For each time someone goes down in the boss fight it adds what hit them, the boss's health and where they stood, without a name. It also carries the kinds of errors the game noticed and roughly where on the map they happened.
 
 From world version 6.19.0, while people are in the world, that player also tells the server every few minutes how many people are in the instance, whether they are in the lobby or in a run, the Grade, the wave and the world version. No names go with it.
 
@@ -34,7 +34,7 @@ Open an issue with the record number or the display name. The record leaves the 
 
 보스를 잡고 판이 끝나면 월드가 팀 기록 하나를 만듭니다. Grade, 간 가장 먼 웨이브, 당긴 Hard Wave 수, 걸린 시간(초), 날짜(일 단위), 사람마다 처음 고른 직업, 팀의 VRChat 표시 이름, 무작위 기록 번호입니다. VRChat 설정에서 "Allow Untrusted URLs"를 켠 플레이어만 보내고, 한 인스턴스에서는 한 사람만 보냅니다.
 
-끝까지 깬 판이 아니어도 판마다 그 사람이 짧은 요약을 함께 보냅니다. 제작자가 버그와 밸런스를 고치는 데 씁니다. 월드 버전, Grade, 웨이브마다 걸린 시간과 쓰러진 수, 판이 끝난 까닭, 그리고 사람마다 표시 이름, 직업과 레벨, 카드 수, VR인지 데스크톱인지, 대략의 프레임과 핑, 죽은 수가 들어 있습니다. 게임이 알아챈 오류의 종류와 맵에서 일어난 대략의 자리도 들어갑니다.
+끝까지 깬 판이 아니어도 판마다 그 사람이 짧은 요약을 함께 보냅니다. 제작자가 버그와 밸런스를 고치는 데 씁니다. 월드 버전, Grade, 웨이브마다 걸린 시간과 쓰러진 수, 판이 끝난 까닭, 그리고 사람마다 표시 이름, 직업과 레벨, 카드 수, VR인지 데스크톱인지, 대략의 프레임과 핑, 죽은 수가 들어 있습니다. Lockdown이면 웨이브마다 고른 위험과 보상, 싸운 구역, 보스가 쓴 새 패턴도 들어갑니다. 보스전에서 쓰러지면 무엇에 맞았는지, 그때 보스의 체력, 쓰러진 자리도 이름 없이 들어갑니다. 게임이 알아챈 오류의 종류와 맵에서 일어난 대략의 자리도 들어갑니다.
 
 월드 버전 6.19.0부터는 월드에 사람이 있는 동안 몇 분마다 지금 인원, 로비인지 판 중인지, Grade, 웨이브, 월드 버전도 보냅니다. 여기에는 이름이 들어가지 않습니다.
 
@@ -58,7 +58,7 @@ Open an issue with the record number or the display name. The record leaves the 
 
 ボスを倒してプレイが終わると、ワールドがチームの記録を1件作ります。Grade、到達した最も遠いウェーブ、Hard Waveを引いた回数、プレイ時間(秒)、日付(日単位)、各プレイヤーが最初に選んだ職業、チームのVRChat表示名、ランダムな記録番号です。VRChatの設定で「Allow Untrusted URLs」をオンにしたプレイヤーだけが送信し、1つのインスタンスから送るのは1人だけです。
 
-クリアしたかどうかに関わらず、プレイごとにその人が短い要約も送ります。作者が不具合やバランスを直すために使います。内容は、ワールドのバージョン、Grade、ウェーブごとの時間とダウン数、プレイが終わった理由、そして各プレイヤーの表示名、職業とレベル、カードの枚数、VRかデスクトップか、おおよそのフレームレートとping、死亡回数です。ゲームが検知したエラーの種類と、マップ上のおおよその場所も含まれます。
+クリアしたかどうかに関わらず、プレイごとにその人が短い要約も送ります。作者が不具合やバランスを直すために使います。内容は、ワールドのバージョン、Grade、ウェーブごとの時間とダウン数、プレイが終わった理由、そして各プレイヤーの表示名、職業とレベル、カードの枚数、VRかデスクトップか、おおよそのフレームレートとping、死亡回数です。Lockdownでは、ウェーブごとの危険と報酬、戦った区画、ボスが使った新しいパターンも含まれます。ボス戦でダウンしたときは、何に攻撃されたか、そのときのボスの体力、倒れた場所も名前なしで含まれます。ゲームが検知したエラーの種類と、マップ上のおおよその場所も含まれます。
 
 ワールドのバージョン6.19.0からは、ワールドに人がいる間、数分ごとに現在の人数、ロビーかプレイ中か、Grade、ウェーブ、ワールドのバージョンも送ります。名前は含まれません。
 
@@ -82,7 +82,7 @@ Open an issue with the record number or the display name. The record leaves the 
 
 击败 Boss 并结束一局后，世界会生成一条队伍记录：Grade、到达的最远波次、拉动 Hard Wave 的次数、用时（秒）、日期（精确到天）、每位玩家最先选择的职业、队伍成员的 VRChat 显示名，以及一个随机的记录编号。只有在 VRChat 设置中开启“Allow Untrusted URLs”的玩家才会发送，每个实例同一时间只有一个人发送。
 
-无论是否通关，每一局还会由这名玩家发送一份简短的摘要，供作者修复 Bug 和调整平衡：世界版本、Grade、每波的用时和倒地次数、这局结束的原因，以及每位玩家的显示名、职业和等级、卡牌数量、VR 或桌面模式、大致的帧率和延迟、死亡次数。摘要中还包含游戏检测到的错误类型和在地图上的大致位置。
+无论是否通关，每一局还会由这名玩家发送一份简短的摘要，供作者修复 Bug 和调整平衡：世界版本、Grade、每波的用时和倒地次数、这局结束的原因，以及每位玩家的显示名、职业和等级、卡牌数量、VR 或桌面模式、大致的帧率和延迟、死亡次数。在 Lockdown 中，还包含每波的危险和奖励、战斗所在的区域，以及 Boss 使用的新招式。在 Boss 战中倒地时，还会记录被什么击中、当时 Boss 的血量和倒地位置，不包含名字。摘要中还包含游戏检测到的错误类型和在地图上的大致位置。
 
 从世界版本 6.19.0 起，只要世界里有人，每隔几分钟还会发送当前人数、在大厅还是在局内、Grade、波次和世界版本。其中不包含名字。
 
