@@ -1,2 +1,3 @@
 # RUSHDOWN ranking deny list. One record per line: <8 hex id> <note>. A listed record leaves the board and the server
 # deletes its names for good. Edit with Tools/rank02/pages/deny.sh (it commits here and the board workflow applies it).
+91b39a9b run with a player stuck alive at 0 HP (bug, fixed in the next update)
