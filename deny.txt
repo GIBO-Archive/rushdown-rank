@@ -2,3 +2,4 @@
 # deletes its names for good. Edit with Tools/rank02/pages/deny.sh (it commits here and the board workflow applies it).
 91b39a9b run with a player stuck alive at 0 HP (bug, fixed in the next update)
 8f4d5acd run with a player stuck alive at 0 HP (bug, fixed in the next update)
+6ce6af98 run with a player stuck alive at 0 HP (bug, fixed in the next update)
